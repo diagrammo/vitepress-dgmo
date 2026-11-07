@@ -42,6 +42,11 @@
       "import": "./dist/client-render.js",
       "default": "./dist/client-render.js"
     },
+    "./client-fold": {
+      "types": "./dist/client-fold.d.ts",
+      "import": "./dist/client-fold.js",
+      "default": "./dist/client-fold.js"
+    },
     "./client.css": "./dist/client.css"
   },
   "files": [
@@ -55,7 +60,7 @@
   },
   "scripts": {
     "build": "tsup && node scripts/build-css.mjs",
-    "postbuild": "test -f dist/client.css && test -f dist/client.js && test -f dist/client-render.js",
+    "postbuild": "test -f dist/client.css && test -f dist/client.js && test -f dist/client-render.js && test -f dist/client-fold.js",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "pretest": "pnpm build",

@@ -96,6 +96,17 @@ describe('createDgmoCache', () => {
     expect(a.keyOf('x', null)).toBe(b.keyOf('x', null));
   });
 
+  it('passes fold to the renderer only when set, and keys it apart', async () => {
+    const spy = vi.fn(stub);
+    const on = createDgmoCache({ fold: true }, spy);
+    const off = createDgmoCache({}, spy);
+    await on.warm('x', null);
+    await off.warm('x', null);
+    expect(spy.mock.calls[0]?.[2]).toMatchObject({ fold: true });
+    expect(spy.mock.calls[1]?.[2]).not.toHaveProperty('fold');
+    expect(on.keyOf('x', null)).not.toBe(off.keyOf('x', null));
+  });
+
   it('does not re-render an already-warmed key', async () => {
     const spy = vi.fn(stub);
     const cache = createDgmoCache({}, spy);

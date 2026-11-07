@@ -88,6 +88,7 @@ export interface DgmoParts {
  */
 export function createDgmoParts(options: VitePressDgmoOptions = {}): DgmoParts {
   noticeRenderSetupRequired(options);
+  noticeFoldSetupRequired(options);
   const cache = createDgmoCache(options);
   return {
     dgmoMarkdown: (md: MarkdownIt) => registerDgmoFence(md, cache),
@@ -121,9 +122,25 @@ function noticeRenderSetupRequired(options: VitePressDgmoOptions): void {
   );
 }
 
-/** Test seam: reset the once-per-process notice. */
+let foldNoticed = false;
+
+/**
+ * `fold: true` makes the build emit fold toggles, but only `setupDgmoFold()` in
+ * the theme answers a click, and nothing here can reach the theme. Say so once.
+ */
+function noticeFoldSetupRequired(options: VitePressDgmoOptions): void {
+  if (foldNoticed) return;
+  if (options.fold !== true) return;
+  foldNoticed = true;
+  console.info(
+    "[vitepress-dgmo] Folding is on. Call `setupDgmoFold()` from `vitepress-dgmo/client-fold` in your theme's `enhanceApp`, beside `setupDgmo(router)` — without it the toggles are drawn but nothing happens on a click."
+  );
+}
+
+/** Test seam: reset the once-per-process notices. */
 export function resetRenderSetupNotice(): void {
   noticed = false;
+  foldNoticed = false;
 }
 
 /**

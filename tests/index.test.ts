@@ -118,3 +118,33 @@ describe('refresh: render notice', () => {
     info.mockRestore();
   });
 });
+
+/**
+ * Fold in the page is opt-in (#1741): the option rides in the options object to
+ * remark-dgmo's renderer, and the client half is a separate entry the theme
+ * calls.
+ */
+describe('fold: true', () => {
+  beforeEach(() => {
+    resetRenderSetupNotice();
+  });
+
+  it('says nothing by default and does not force fold on', () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    const opts: Parameters<typeof withDgmo>[1] = {};
+    withDgmo({}, opts);
+    expect(info).not.toHaveBeenCalled();
+    expect(opts.fold).toBeUndefined();
+    info.mockRestore();
+  });
+
+  it('names the function and module when on', () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    withDgmo({}, { fold: true });
+    expect(info).toHaveBeenCalledOnce();
+    const message = String(info.mock.calls[0]?.[0]);
+    expect(message).toContain('setupDgmoFold');
+    expect(message).toContain('vitepress-dgmo/client-fold');
+    info.mockRestore();
+  });
+});

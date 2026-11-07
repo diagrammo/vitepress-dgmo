@@ -109,6 +109,31 @@ Set the option without the theme call and your build says so, once, naming both.
 
 ⚠️ If your site sets a Content-Security-Policy it must allow `connect-src https://api.diagrammo.app`, or the baked diagram renders and simply never updates.
 
+## Folding in the page
+
+Mindmap, org, sitemap, group, section and note folds can be opened and closed by a reader. This is off by default. It takes two steps that are really one decision:
+
+```ts
+// .vitepress/config.ts
+withDgmo({ title: 'My Docs' }, { fold: true });
+```
+
+```ts
+// .vitepress/theme/index.ts — beside setupDgmo(router)
+import { setupDgmoFold } from 'vitepress-dgmo/client-fold';
+
+enhanceApp({ router }) {
+  setupDgmo(router)
+  setupDgmoFold()
+}
+```
+
+A click or Enter on a toggle draws that diagram again with the fold flipped, for that reader only; nothing is saved. Set the option without the theme call and your build says so, once.
+
+The cost lands on your build. The fold script loads dgmo's renderer on the first fold, so a reader who never folds downloads none of it, but the bundler emits the renderer's chunks into the build output anyway. Measured on astro-dgmo's fixture (2026-11-07): about 2 KB more eager JS gzipped, and 197 JS chunks instead of 3.
+
+With `fold` off, a folded thing still shows its collapse bar, but no toggle looks clickable.
+
 ## Usage in markdown
 
 Write a fenced block with the `dgmo` language:
