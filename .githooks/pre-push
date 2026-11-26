@@ -49,6 +49,9 @@ run_checks() {
   echo "→ lint"
   pnpm lint
 
+  echo "→ dead code"
+  pnpm check:deadcode
+
   echo "→ test"
   pnpm test
 

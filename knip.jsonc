@@ -1,0 +1,10 @@
+// Dead-code check (diagrammo/diagrammo#2396, added 2026-11-26). Run as
+// `pnpm check:deadcode`; `.githooks/pre-push` runs it before every push.
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // tests/fixture/ is a separate VitePress site with its own package.json and
+  // install (`link:../..`). VitePress loads its .vitepress/ files by
+  // convention, so knip sees nothing importing them. pages.yml builds it into
+  // the showcase; it is not dead.
+  "ignore": ["tests/fixture/**"],
+}

@@ -149,11 +149,7 @@ export function neutralizeBakedStyles(html: string): string {
  * Inline error card, mirroring remark-dgmo's `dgmo--error` output shape, cached
  * in place of a failed render so the build never throws on a bad block.
  */
-export function errorHtml(
-  err: unknown,
-  source: string,
-  options: DgmoOptions
-): string {
+function errorHtml(err: unknown, source: string, options: DgmoOptions): string {
   const msg =
     err instanceof Error ? err.message : 'Failed to render dgmo block.';
   const baseClass = options.className ?? 'dgmo';
