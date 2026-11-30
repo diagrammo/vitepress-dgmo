@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@diagrammo/dgmo':
-        specifier: '>=0.102.0 <1'
-        version: 0.102.0(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)
+        specifier: '>=0.103.0 <1'
+        version: 0.103.0(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)
       remark-dgmo:
-        specifier: '>=0.17.4 <1'
-        version: 0.17.4(@diagrammo/dgmo@0.102.0(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10))
+        specifier: '>=0.17.5 <1'
+        version: 0.17.5(@diagrammo/dgmo@0.103.0(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10))
       vitepress:
         specifier: ^1.0.0
         version: 1.6.4(@algolia/client-search@5.55.1)(@types/node@22.20.0)(postcss@8.5.16)(search-insights@2.17.3)(typescript@6.0.3)
@@ -218,8 +218,8 @@ packages:
   '@dagrejs/graphlib@4.0.5':
     resolution: {integrity: sha512-7xrBTqIts3o+PMUZX97wSc+7TUbW+/rULzGNCTP6yooNVDXbzw4Wutg/H/xOutTB/c/k0YqOAavgPh4/Zk9PFA==}
 
-  '@diagrammo/dgmo@0.102.0':
-    resolution: {integrity: sha512-0Nzd0d0nxvMd/2BcwyPlMLq3gSr8Mg58Nl9jMoXXbwGmARBVlHYJ+VQQjMElvCGURJgk9VbXMEhMhry4oexGTA==}
+  '@diagrammo/dgmo@0.103.0':
+    resolution: {integrity: sha512-NcUYshiNm3ccnC5piiAU5QbigItSR87yHEmSw84FpRRQUwk1fEFaWnyEKm4IC9x22j3oyHYYeo/k3rWrXTfcNA==}
     engines: {node: '>=20.6'}
     peerDependencies:
       '@codemirror/language': ^6.12.3
@@ -2124,11 +2124,11 @@ packages:
   regex@6.1.0:
     resolution: {integrity: sha512-6VwtthbV4o/7+OaAF9I5L5V3llLEsoPyq9P1JVXkedTP33c7MfCG0/5NOPcSJn0TzXcG9YUrR0gQSWioew3LDg==}
 
-  remark-dgmo@0.17.4:
-    resolution: {integrity: sha512-80b04kT2HTV8MeRQYm4fu4BYkPo/0Otlnx9J/Fw+5NWtY6znlDr8C3CSlBZ4F5uCfO+oQilDbXTOr9s6yjoOQg==}
+  remark-dgmo@0.17.5:
+    resolution: {integrity: sha512-aXOyjaR62yZK3Gwe8My5SgNgCu7kEzhzEcxt2EejyjWYUxz7cEj+hpxUygpG98Com12JewpSf9rUVKJ3FhiYzw==}
     engines: {node: '>=20.6'}
     peerDependencies:
-      '@diagrammo/dgmo': '>=0.98.0 <1'
+      '@diagrammo/dgmo': '>=0.99.0 <1'
 
   require-from-string@2.0.2:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
@@ -2733,7 +2733,7 @@ snapshots:
 
   '@dagrejs/graphlib@4.0.5': {}
 
-  '@diagrammo/dgmo@0.102.0(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)':
+  '@diagrammo/dgmo@0.103.0(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)':
     dependencies:
       '@dagrejs/dagre': 3.1.1
       d3-array: 3.2.4
@@ -4417,9 +4417,9 @@ snapshots:
     dependencies:
       regex-utilities: 2.3.0
 
-  remark-dgmo@0.17.4(@diagrammo/dgmo@0.102.0(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)):
+  remark-dgmo@0.17.5(@diagrammo/dgmo@0.103.0(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)):
     dependencies:
-      '@diagrammo/dgmo': 0.102.0(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)
+      '@diagrammo/dgmo': 0.103.0(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)
       '@lezer/common': 1.5.2
       '@lezer/highlight': 1.2.3
       '@lezer/lr': 1.4.10
