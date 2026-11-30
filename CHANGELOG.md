@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.18
+
+**Verified against `@diagrammo/dgmo` 0.103.0 and `remark-dgmo` 0.17.5.**
+Nothing changes in a rendered page beyond what those two bring. A dead-code
+check now runs before every push; it removed one internal export
+(`errorHtml`) that the package entry never exposed.
+
 ## 0.7.8
 
 **Verified against `@diagrammo/dgmo` 0.85.0 and `remark-dgmo` 0.16.0.** In
