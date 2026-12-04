@@ -74,8 +74,8 @@
     "vitepress": "^1.0.0"
   },
   "dependencies": {
-    "@diagrammo/dgmo": ">=0.103.0 <1",
-    "remark-dgmo": ">=0.17.5 <1"
+    "@diagrammo/dgmo": ">=0.104.0 <1",
+    "remark-dgmo": ">=0.17.6 <1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
