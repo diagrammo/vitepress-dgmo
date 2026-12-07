@@ -19,3 +19,9 @@ minimumReleaseAgeExclude:
   - 'fumadocs-dgmo'
   - 'nextra-dgmo'
   - 'vitepress-dgmo'
+
+# pnpm 12 prep (#2788): exact version exempt from `no-downgrade`, never a name. vite 5.4.21
+# is the last 5.x, pulled in by vitepress 1.x; newer majors exist, so nothing newer fits.
+# Probed 2026-12-07 with pnpm 12.26.0. Drop once vitepress stops resolving it.
+trustPolicyExclude:
+  - 'vite@5.4.21'
