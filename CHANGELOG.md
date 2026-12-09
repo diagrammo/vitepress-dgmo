@@ -2,7 +2,7 @@
 
 ## 0.7.19
 
-- **A reader can fold and unfold a diagram in the page, with `fold: true`.** Mindmap, org, sitemap, group, section and note toggles open and close for that reader only; nothing is saved. Folding is off by default, and a site that leaves it off ships the same client bytes as before. The README's *Folding in the page* says what it costs a build. Needs `remark-dgmo` 0.17.5 or later. The theme also calls `setupDgmoFold()` from `vitepress-dgmo/client-fold`; a build notice says so once if it is missing.
+- **A reader can fold and unfold a diagram in the page, with `fold: true`.** Mindmap, org, sitemap, group, section and note toggles open and close for that reader only; nothing is saved. Folding is off by default, and a site that leaves it off ships the same client bytes as before. The README's _Folding in the page_ says what it costs a build. Needs `remark-dgmo` 0.17.5 or later. The theme also calls `setupDgmoFold()` from `vitepress-dgmo/client-fold`; a build notice says so once if it is missing.
 
 ## 0.7.18
 
