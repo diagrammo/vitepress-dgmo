@@ -32,3 +32,7 @@ trustPolicyExclude:
 # than newly allowed: behaviour is unchanged. diagrammo/diagrammo#2789.
 allowBuilds:
   esbuild: false
+
+# Same flawed-version overrides as the repo root (diagrammo/diagrammo#3131).
+overrides:
+  'vitepress>vite': '^6.4.6'

@@ -66,3 +66,8 @@ trustPolicyExclude:
 # than newly allowed: behaviour is unchanged. diagrammo/diagrammo#2789.
 allowBuilds:
   esbuild: false
+
+# Flawed versions these tools still ask for; build and test only, never shipped
+# (diagrammo/diagrammo#3131). Drop a line once its parent asks for a fixed one.
+overrides:
+  'vitepress>vite': '^6.4.6'
