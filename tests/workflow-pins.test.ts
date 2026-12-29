@@ -64,6 +64,28 @@ describe('workflow action pins', () => {
     expect(older).toEqual([]);
   });
 
+  // The releases the pins were last raised to (diagrammo/diagrammo#3512): the
+  // superseded 3.0.x / 5.0.0 pins are valid SHAs on a good major, so only a
+  // full-version floor catches a step back to them.
+  it.each([
+    ['actions/upload-pages-artifact', [5, 0, 1]],
+    ['softprops/action-gh-release', [3, 1, 1]],
+  ])('pins %s at release %j or later', (action, minimum) => {
+    const found = uses.filter(({ text }) => text.includes(`${action}@`));
+    expect(found.length).toBeGreaterThan(0);
+    const older = found
+      .filter(({ text }) => {
+        const v = /#\s*v(\d+)\.(\d+)\.(\d+)/.exec(text)?.slice(1).map(Number);
+        if (!v) return true;
+        for (let i = 0; i < 3; i++) {
+          if (v[i] !== minimum[i]) return v[i] < minimum[i];
+        }
+        return false;
+      })
+      .map(({ file, line, text }) => `${file}:${line} ${text.trim()}`);
+    expect(older).toEqual([]);
+  });
+
   it('has Dependabot keep the github-actions pins current', () => {
     const config = readFileSync(resolve(github, 'dependabot.yml'), 'utf8');
     expect(config).toMatch(/package-ecosystem:\s*['"]?github-actions['"]?/);
